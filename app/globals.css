@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+/* Shared form control styling for the photographer dashboard. */
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-border bg-background px-3 py-2 text-ink outline-none transition focus:border-accent;
+  }
+}
+
+html,
+body {
+  background: #111827;
+  color: #f9fafb;
+}
+
+/* The client gallery paints its own near black background on top of the body,
+   so nothing bleeds through around full bleed photos. */
+.gallery-root {
+  background: #0a0a0a;
+  min-height: 100vh;
+}
+
+/* Thin, unobtrusive scrollbar that suits the dark workspace. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #374151 transparent;
+}
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+
+/* Masonry columns for the client gallery grid. Photos keep their aspect ratio
+   and flow into the shortest column. */
+.masonry {
+  column-gap: 12px;
+}
+.masonry > * {
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in {
+  animation: fade-in 0.4s ease both;
+}
